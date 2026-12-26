@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Pour / Play qahva</title>
+<meta name="claude:search" content="Qahva do'koni uchun 3D scroll-animatsiyali sayt. Donalar maydalagichga tushadi, maydalagich qismlarga ajraladi, choynakdan suv quyiladi, qahva pastga oqadi. Oxirida finjon atrofida qahva kartochkalari va savat bor. Retro 70-yillar uslubi: krem, terrakota, jigarrang. 3D coffee landing page, scrollytelling.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Donadan finjongacha: 3D qahva sayohati, retsept kalkulyatori va damlash taymeri.">
+<meta name="theme-color" content="#ece2d3">
+<meta property="og:type" content="website"><meta property="og:title" content="Pour / Play — coffee in 3D"><meta property="og:description" content="From bean to cup: a 3D coffee journey with a recipe calculator and brew timer."><meta property="og:image" content="icons/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/spicy-rice-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<noscript><style>#loader{display:none!important}</style></noscript>
+<link rel="stylesheet" href="style.css">
+<script defer src="lang.js"></script><script defer src="vendor/three.min.js"></script><script defer src="scene.js"></script><script defer src="bags.js"></script><script defer src="recipe.js"></script><script defer src="script.js"></script>
+</head>
+<body>
+<a class="skip" href="#cup" data-l="skip">Qahvalarga o‘tish</a>
+<div id="loader" role="status" aria-label="Sahifa yuklanmoqda" data-la="loadingA">
+ <svg class="steam" viewBox="0 0 90 50" aria-hidden="true"><path d="M20 48q-9-12 0-23t0-22"/><path d="M45 48q-9-12 0-23t0-22"/><path d="M70 48q-9-12 0-23t0-22"/></svg>
+ <div class="mug" aria-hidden="true"><div class="in"><div class="fill"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 10Q25 0 50 10T100 10 150 10 200 10 250 10 300 10 350 10 400 10V20H0Z"/></svg></div></div></div>
+ <p class="t" style="--s:40;--ms:40" data-l="loading">Damlanmoqda</p><b id="pct" aria-hidden="true">0%</b>
+</div>
+<header id="head">
+ <a class="logo" href="#grind"><b>POUR</b> / PLAY</a>
+ <select class="lang" aria-label="Til" data-la="language"></select>
+ <a class="login" href="#recipe" data-l="recipe">Retsept</a>
+ <button class="full" id="open"><span data-l="cart">Savat</span>&nbsp;(<span id="count">0</span>)</button>
+ <button class="icon" id="menuB" aria-label="Menyu" data-la="menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ <nav id="menu" hidden><a href="#grind" data-l="grind">Maydalash</a><a href="#pour" data-l="pour">Quyish</a><a href="#sip" data-l="sip">Ho‘plash</a><a href="#cup" data-l="coffees">Qahvalar</a><a href="#recipe" data-l="recipe">Retsept</a><select class="lang" aria-label="Til" data-la="language"></select></nav>
+</header>
+<nav id="rail" aria-label="Bosqichlar" data-la="stages"><a href="#grind"><span data-l="grind">Maydalash</span></a><a href="#pour"><span data-l="pour">Quyish</span></a><a href="#sip"><span data-l="sip">Ho‘plash</span></a><a href="#cup"><span data-l="coffees">Qahvalar</span></a></nav>
+
+<main id="story">
+ <i id="grind" data-t="0"></i><i id="pour" data-t=".6"></i><i id="sip" data-t=".83"></i><i id="cup" data-t="1"></i>
+ <div id="stage">
+
+  <!-- 1-qavat: fon -->
+  <div class="world" aria-hidden="true">
+   <div class="wall a"></div><div class="wall c"><i></i></div><div class="wall d"></div><div class="wall e"></div>
+  </div>
+
+  <!-- 2-qavat: buyumlar orqasidagi so'zlar -->
+  <div class="world">
+   <h1 class="w t" style="--x:-460;--y:345;--s:138;--mx:-222;--my:-22;--ms:92">GRIND</h1>
+   <b class="w t terra" style="--x:135;--y:318;--s:122;--mx:22;--my:-22;--ms:92">PLAY</b>
+   <b class="w big" style="--x:-440;--y:790;--s:420;--mx:-226;--my:850;--ms:225"><span>Y</span>o<span>u</span>r</b>
+   <b class="w big terra" style="--x:215;--y:1115;--s:230;--mx:20;--my:1070;--ms:130">day</b>
+   <b class="w t over" style="--x:-455;--y:1828;--s:212;--mx:-226;--my:1640;--ms:112">Pour over</b>
+   <h2 class="w t" style="--x:-455;--y:1722;--s:128;--mx:-222;--my:1505;--ms:104">POUR</h2>
+   <h2 class="w t" style="--x:-450;--y:2664;--s:88;--mx:-222;--my:2660;--ms:76">SIP</h2>
+  </div>
+
+  <!-- 3-qavat: 3D sahna -->
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <!-- 4-qavat: matn va tugmalar -->
+  <div class="world ui">
+   <p class="w small desk" style="--x:-455;--y:312" data-l="crumb">Qahva &nbsp;›&nbsp; Tegirmon</p>
+   <div class="w intro" style="--x:-455;--y:490;--mx:-222;--my:712"><p data-l="intro">Donani damlashdan oldin maydalang: hidi va ta’mi shunda eng kuchli bo‘ladi.</p><div><a class="btn" href="#cup" data-l="choose">Qahva tanlash</a><a class="round" href="#pour" aria-label="Keyingi bosqich" data-la="next">→</a></div></div>
+   <p class="w small" style="--x:-452;--y:1690;--mx:-220;--my:1478" data-l="spec">18 g qahva, 300 ml suv, 93 °C</p>
+   <svg class="w line" style="--x:-330;--y:1838;--mx:-60;--my:1596" viewBox="0 0 200 40" aria-hidden="true"><path d="M2 32L176 12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M182 0l4 9 10 3-10 4-4 9-4-9-9-4 9-3z" fill="currentColor"/></svg>
+   <p class="w small" style="--x:-447;--y:2634;--mx:-220;--my:2630" data-l="after">3 daqiqadan keyin</p>
+   <div class="w light" style="--x:-450;--y:2985;--mx:-222;--my:2985"><h2 class="t" style="--s:112;--ms:88">SIP</h2><p data-l="sweet">Issig‘i tushgani sari shirinligi ochiladi.</p></div>
+
+   <section class="w find" style="--y:3365;--my:3246" aria-labelledby="ft">
+    <svg viewBox="0 0 420 300" aria-hidden="true"><path d="M334 38C392 12 424 74 372 112M92 170C10 190 6 268 66 264" fill="none" stroke="currentColor" stroke-width="2"/><path d="M322 20l5 13 13 5-13 5-5 13-5-13-13-5 13-5zM72 246l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="currentColor"/></svg>
+    <h2 class="t" id="ft" style="--s:88;--ms:74">FIND<br>YOUR<br>CUP</h2>
+    <button class="full" id="pick" data-l="addLong">Savatga qo‘shish</button>
+   </section>
+   <div class="w" id="ring" style="--y:3250;--my:3790" role="group" aria-label="Qahvalar" data-la="coffees"></div>
+   <div class="w" id="dots" style="--y:4100;--my:4110"></div>
+  </div>
+ </div>
+</main>
+
+<section id="recipe" aria-labelledby="rt">
+ <div class="top"><h2 class="t" id="rt" style="--s:120;--ms:120">BREW <span>TIME</span></h2><p data-l="rLead">Finjon sonini tanlang, taymerni bosing va ko‘rsatmaga qarab quying.</p></div>
+ <div class="cols">
+  <article class="panel mine"><h3 data-l="yours">Sizning qahvangiz</h3><canvas id="shot" width="440" height="300" aria-hidden="true"></canvas><b id="mName"></b><p id="mDesc"></p>
+   <dl><div><dt data-l="acid">Nordonlik</dt><dd id="v0"></dd></div><div><dt data-l="sugar">Shirinlik</dt><dd id="v1"></dd></div><div><dt data-l="body">Quyuqlik</dt><dd id="v2"></dd></div></dl>
+   <div id="swatch" role="group" aria-label="Qahvalar" data-la="coffees"></div></article>
+  <article class="panel calc"><h3 data-l="amount">Miqdor</h3>
+   <div class="row"><span data-l="cups">Finjon</span><div class="stepper"><button id="less" data-la="fewer" aria-label="Finjonni kamaytirish">−</button><output id="cupsN" aria-live="polite">1</output><button id="plus" data-la="more" aria-label="Finjonni ko‘paytirish">+</button></div></div>
+   <fieldset><legend data-l="strength">Kuchi</legend><label><input type="radio" name="str" value="light"><span data-l="light">Yengil</span></label><label><input type="radio" name="str" value="medium" checked><span data-l="medium">O‘rtacha</span></label><label><input type="radio" name="str" value="strong"><span data-l="strong">Kuchli</span></label></fieldset>
+   <fieldset><legend data-l="units">O‘lchov birligi</legend><label><input type="radio" name="unit" value="si" checked><span>g · ml · °C</span></label><label><input type="radio" name="unit" value="us"><span>oz · fl oz · °F</span></label></fieldset>
+   <dl class="big3"><div><dt data-l="coffee">Qahva</dt><dd id="rC"></dd></div><div><dt data-l="water">Suv</dt><dd id="rW"></dd></div><div><dt data-l="temp">Harorat</dt><dd id="rT"></dd></div></dl></article>
+  <article class="panel clock"><h3 data-l="timer">Taymer</h3>
+   <div class="dial"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90"/><circle id="arc" cx="100" cy="100" r="90" pathLength="1"/></svg><div id="clock" role="timer">0:00</div></div>
+   <p id="say" aria-live="polite"></p><ol id="steps"></ol>
+   <div class="acts"><button class="full" id="go">Boshlash</button><button id="again" data-l="reset">Qaytadan</button></div></article>
+ </div>
+</section>
+
+<footer><b>POUR <span>/ PLAY</span></b><p data-l="sample">Qahvalar, narxlar va ta’m ko‘rsatkichlari namuna uchun yozilgan.</p></footer>
+
+<dialog id="cart" aria-labelledby="ct"><h2 class="t" id="ct" style="--s:40;--ms:40" data-l="cart">Savat</h2><div id="lines"></div><div class="sum"><span data-l="total">Jami</span><span id="total"></span></div><p data-l="demo">Bu namuna sayt: buyurtma va to‘lov ulanmagan.</p><button class="full" id="close" autofocus data-l="close">Yopish</button></dialog>
+
+<p id="live" class="sr" aria-live="polite"></p>
+</body>
+</html>
